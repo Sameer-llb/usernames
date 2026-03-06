@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>IG Username Extractor (Bulk Screenshots)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Instagram Username Extractor</h1>
+      <p class="sub">
+        Upload many screenshots, extract usernames, then export as Raw / @ / Links.
+      </p>
+    </header>
+
+    <section class="card">
+      <div class="drop" id="drop">
+        <input id="file" type="file" accept="image/*" multiple />
+        <div class="drop-inner">
+          <div class="big">Drop images here</div>
+          <div class="small">or click to select (multiple allowed)</div>
+          <div class="hint">Tip: you can paste images too (Ctrl+V)</div>
+        </div>
+      </div>
+
+      <div class="row">
+        <div class="group">
+          <label>OCR Language</label>
+          <select id="lang">
+            <option value="eng" selected>English (recommended)</option>
+          </select>
+        </div>
+
+        <div class="group">
+          <label>Normalize output</label>
+          <div class="checks">
+            <label><input type="checkbox" id="dedupe" checked /> Dedupe</label>
+            <label><input type="checkbox" id="lowercase" checked /> Lowercase</label>
+          </div>
+        </div>
+
+        <div class="group">
+          <label>Strictness</label>
+          <select id="strict">
+            <option value="strict" selected>Strict (best for IG handles)</option>
+            <option value="relaxed">Relaxed (if OCR misses dots/underscores)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="row">
+        <button id="run" class="primary">Extract Usernames</button>
+        <button id="clear" class="ghost">Clear</button>
+      </div>
+
+      <div class="progress">
+        <div class="bar"><div class="fill" id="fill"></div></div>
+        <div class="status" id="status">Idle.</div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row between">
+        <h2>Results</h2>
+        <div class="seg">
+          <button class="seg-btn active" data-mode="raw">Raw</button>
+          <button class="seg-btn" data-mode="at">@</button>
+          <button class="seg-btn" data-mode="link">Links</button>
+        </div>
+      </div>
+
+      <textarea id="out" spellcheck="false" placeholder="Usernames will appear here..."></textarea>
+
+      <div class="row">
+        <button id="copy" class="primary">Copy</button>
+        <button id="download" class="ghost">Download .txt</button>
+        <div class="pill" id="count">0 usernames</div>
+      </div>
+
+      <details class="debug">
+        <summary>Show OCR text (debug)</summary>
+        <textarea id="rawText" spellcheck="false" placeholder="OCR raw text will appear here..."></textarea>
+      </details>
+    </section>
+
+    <footer>
+      <p>
+        Extraction rule: handles like <code>user.name_01</code> (letters/numbers/._).
+        You can still manually edit results if a screenshot is messy.
+      </p>
+    </footer>
+  </div>
+
+  <!-- Tesseract.js -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
